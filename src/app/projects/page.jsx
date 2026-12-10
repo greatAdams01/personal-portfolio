@@ -1,50 +1,10 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { Card } from '@/components/Card'
+import { Reveal } from '@/components/motion/Reveal'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import logoDepe from '@/images/logos/depe.png'
-import logoCosmos from '@/images/logos/cosmos.svg'
-import logoStreamlivr from '@/images/logos/streamlivr.jpg'
-import logoLBAcademy from '@/images/logos/lbdao.jpg'
-import logoTraddify from '@/images/logos/traddify.jpg'
-
-const projects = [
-  {
-    name: 'Traddify',
-    description:
-      'Traddify is a platform that allows you to create and manage your own trading cards.',
-    link: { href: 'https://traddify.com/', label: 'traddify.com' },
-    logo: logoTraddify,
-  },
-  {
-    name: 'DEPE',
-    description:
-      'DEPE is a decentralized meme contest arena that allows you to submit your memes and compete for rewards, on Farcaster and Base app.',
-    link: { href: 'https://miniapp.depe.online/', label: 'depe.online' },
-    logo: logoDepe,
-  },
-  {
-    name: 'Streamlivr',
-    description:
-      'Streamlivr is a platform that allows you to stream your videos to the world and earn crypto.',
-    link: { href: 'https://streamlivr.com/', label: 'streamlivr.com' },
-    logo: logoStreamlivr,
-  },
-  {
-    name: 'LB Academy',
-    description:
-      'LB Academy is a platform that allows you to learn about blockchain and earn crypto.',
-    link: { href: 'https://academy.lbdao.xyz/', label: 'academy.lbdao.xyz' },
-    logo: logoLBAcademy,
-  }
-  // {
-  //   name: 'OpenShuttle',
-  //   description:
-  //     'The schematics for the first rocket I designed that successfully made it to orbit.',
-  //   link: { href: '#', label: 'github.com' },
-  //   logo: logoOpenShuttle,
-  // },
-]
+import { projects } from '@/lib/projects'
 
 function LinkIcon(props) {
   return (
@@ -59,38 +19,49 @@ function LinkIcon(props) {
 
 export const metadata = {
   title: 'Projects',
-  description: 'Things I’ve made trying to put my dent in the universe.',
+  description:
+    'Things I’ve built trying to put my dent in the universe — products, protocols and experiments.',
 }
 
 export default function Projects() {
   return (
     <SimpleLayout
       title="Things I’ve made trying to put my dent in the blockchain ecosystem."
-      intro="Majority of these projects are live so you can check them out and use them."
+      intro="Majority of these projects are live so you can check them out and use them. I’m also leading development of VerifiedOnchain, a zero-knowledge protocol for seamless onchain verification."
     >
       <ul
         role="list"
         className="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {projects.map((project) => (
-          <Card as="li" key={project.name}>
-            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-              <Image
-                src={project.logo}
-                alt=""
-                className="h-8 w-8 rounded-lg"
-                unoptimized
-              />
-            </div>
-            <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
-              <Card.Link href={project.link.href}>{project.name}</Card.Link>
-            </h2>
-            <Card.Description>{project.description}</Card.Description>
-            <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
-              <LinkIcon className="h-6 w-6 flex-none" />
-              <span className="ml-2">{project.link.label}</span>
-            </p>
-          </Card>
+        {projects.map((project, index) => (
+          <Reveal
+            as="li"
+            key={project.name}
+            delay={index * 0.06}
+            className="h-full"
+          >
+            <Card
+              as="div"
+              className="h-full transition-transform duration-500 ease-out hover:-translate-y-1"
+            >
+              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 transition duration-500 group-hover:scale-105 group-hover:-rotate-3 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+                <Image
+                  src={project.logo}
+                  alt=""
+                  className="h-8 w-8 rounded-lg"
+                  unoptimized
+                />
+              </div>
+              <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                <Card.Link href={project.link.href}>{project.name}</Card.Link>
+              </h2>
+              <Card.Description>{project.description}</Card.Description>
+              <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
+                <LinkIcon className="h-6 w-6 flex-none" />
+                <span className="ml-2">{project.link.label}</span>
+              </p>
+            </Card>
+          </Reveal>
         ))}
       </ul>
     </SimpleLayout>

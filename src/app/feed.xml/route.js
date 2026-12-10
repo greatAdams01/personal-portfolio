@@ -1,62 +1,50 @@
-import assert from 'assert'
-import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
+import { getAllArticles } from '@/lib/articles'
 
 export async function GET(req) {
-  let siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(req.url).origin
 
-  if (!siteUrl) {
-    throw Error('Missing NEXT_PUBLIC_SITE_URL environment variable')
-  }
-
-  let author = {
+  const author = {
     name: 'Great Adams',
-    email: 'spencer@planetaria.tech',
+    email: 'adamsgreat001@gmail.com',
+    link: siteUrl,
   }
 
-  let feed = new Feed({
-    title: author.name,
-    description: 'Your blog description',
+  const feed = new Feed({
+    title: 'Great Adams',
+    description:
+      'Notes on building software, teaching developers, and exploring what comes next.',
     author,
     id: siteUrl,
     link: siteUrl,
     image: `${siteUrl}/favicon.ico`,
     favicon: `${siteUrl}/favicon.ico`,
-    copyright: `All rights reserved ${new Date().getFullYear()}`,
+    copyright: `All rights reserved ${new Date().getFullYear()}, Great Adams`,
     feedLinks: {
       rss2: `${siteUrl}/feed.xml`,
     },
   })
 
-  let articleIds = require
-    .context('../articles', true, /\/page\.mdx$/)
-    .keys()
-    .filter((key) => key.startsWith('./'))
-    .map((key) => key.slice(2).replace(/\/page\.mdx$/, ''))
+  let articles = []
 
-  for (let id of articleIds) {
-    let url = String(new URL(`/articles/${id}`, req.url))
-    let html = await (await fetch(url)).text()
-    let $ = cheerio.load(html)
+  try {
+    articles = await getAllArticles()
+  } catch {
+    articles = []
+  }
 
-    let publicUrl = `${siteUrl}/articles/${id}`
-    let article = $('article').first()
-    let title = article.find('h1').first().text()
-    let date = article.find('time').first().attr('datetime')
-    let content = article.find('[data-mdx-content]').first().html()
-
-    assert(typeof title === 'string')
-    assert(typeof date === 'string')
-    assert(typeof content === 'string')
+  for (const article of articles) {
+    const publicUrl = `${siteUrl}/articles/${article.slug}`
 
     feed.addItem({
-      title,
+      title: article.title,
       id: publicUrl,
       link: publicUrl,
-      content,
+      description: article.description,
+      content: article.description,
       author: [author],
       contributor: [author],
-      date: new Date(date),
+      date: new Date(article.date),
     })
   }
 

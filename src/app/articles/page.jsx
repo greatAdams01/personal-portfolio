@@ -35,7 +35,7 @@ function Article({ article }) {
 export const metadata = {
   title: 'Articles',
   description:
-    'All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.',
+    'Long-form notes from Great Adams on building software, teaching developers and exploring new technology.',
 }
 
 export default async function ArticlesIndex() {
@@ -43,16 +43,41 @@ export default async function ArticlesIndex() {
 
   return (
     <SimpleLayout
-      title="Writing on software design, company building, and the aerospace industry."
-      intro="All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order."
+      title="Notes on building, teaching, and what comes next."
+      intro="Longer thoughts than a post can hold — on engineering, education, community and the ideas I keep circling back to."
     >
-      <div className="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
-        <div className="flex max-w-3xl flex-col space-y-16">
-          {articles.map((article) => (
-            <Article key={article.slug} article={article} />
-          ))}
+      {articles.length > 0 ? (
+        <div className="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+          <div className="flex max-w-3xl flex-col space-y-16">
+            {articles.map((article) => (
+              <Article key={article.slug} article={article} />
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="rounded-2xl border border-zinc-100 bg-zinc-50/60 p-8 dark:border-zinc-800 dark:bg-zinc-800/20">
+          <p className="text-sm text-pretty text-zinc-600 dark:text-zinc-400">
+            The first long-form pieces are in progress. In the meantime, I think
+            out loud on{' '}
+            <a
+              href="https://twitter.com/greatAdams01"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-teal-600 underline decoration-teal-500/30 underline-offset-4 dark:text-teal-400"
+            >
+              X
+            </a>{' '}
+            — and there are talks to watch on the{' '}
+            <a
+              href="/speaking"
+              className="font-medium text-teal-600 underline decoration-teal-500/30 underline-offset-4 dark:text-teal-400"
+            >
+              speaking
+            </a>{' '}
+            page.
+          </p>
+        </div>
+      )}
     </SimpleLayout>
   )
 }

@@ -1,0 +1,100 @@
+import logoEnsio from '@/images/logos/ensio.png'
+import logoLisk from '@/images/logos/lisk.png'
+import logoPay4Me from '@/images/logos/pay4me.jpeg'
+import logoVerified from '@/images/logos/vcIcon.svg'
+
+export const metrics = [
+  {
+    value: 500,
+    suffix: '+',
+    label: 'developers mentored',
+  },
+  {
+    value: 1000,
+    suffix: '+',
+    label: 'onboarded at Lisk',
+  },
+  {
+    value: 1200,
+    prefix: '≈',
+    label: 'at Web3 PHC ’24',
+  },
+]
+
+export const dimensions = [
+  {
+    id: 'engineer',
+    title: 'The Engineer',
+    summary:
+      'Shipping production software and digging into the systems underneath it.',
+    href: '/projects',
+  },
+  {
+    id: 'educator',
+    title: 'The Educator',
+    summary:
+      'Teaching 500+ developers and turning dense ideas into working demos.',
+    href: '/speaking',
+  },
+  {
+    id: 'builder',
+    title: 'The Builder',
+    summary:
+      'Starting companies, convening communities, and growing ecosystems.',
+    href: '/about',
+  },
+  {
+    id: 'explorer',
+    title: 'The Explorer',
+    summary:
+      'Following curiosity into AI, cryptography, robotics and physical computing.',
+    href: '/about#explorer',
+  },
+]
+
+export const experience = [
+  {
+    company: 'Capy',
+    title: 'Engineer',
+    logo: null,
+    monogram: 'C',
+    start: null,
+    end: null,
+  },
+  {
+    company: 'VerifiedCreators',
+    title: 'Full-stack Engineer',
+    logo: logoVerified,
+    start: '2023',
+    end: 'Present',
+  },
+  {
+    company: 'Lisk',
+    title: 'DevRel Ambassador',
+    logo: logoLisk,
+    start: '2024',
+    end: '2025',
+  },
+  {
+    company: 'Pay4Me',
+    title: 'Blockchain Engineer',
+    logo: logoPay4Me,
+    start: '2023',
+    end: '2024',
+  },
+  {
+    company: 'Borderless Dev Hub',
+    title: 'Blockchain & JavaScript Tutor',
+    logo: null,
+    monogram: 'B',
+    start: '2022',
+    end: '2025',
+  },
+  {
+    company: 'Ensio Creative',
+    title: 'Full Stack Developer',
+    logo: logoEnsio,
+    start: '2020',
+    end: '2023',
+  },
+]
