@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-export function Section({ title, children }) {
+export function Section({ title, children, titleClassName }) {
   let id = useId()
 
   return (
@@ -11,7 +11,10 @@ export function Section({ title, children }) {
       <div className="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4">
         <h2
           id={id}
-          className="text-sm font-semibold text-zinc-800 dark:text-zinc-100"
+          className={
+            titleClassName ??
+            'text-sm font-semibold text-zinc-800 dark:text-zinc-100'
+          }
         >
           {title}
         </h2>

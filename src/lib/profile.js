@@ -98,3 +98,37 @@ export const experience = [
     end: '2023',
   },
 ]
+
+export const stack = [
+  {
+    label: 'Engineering',
+    items: [
+      'TypeScript',
+      'JavaScript',
+      'React',
+      'Next.js',
+      'Node.js',
+      'Tailwind CSS',
+      'Supabase',
+    ],
+  },
+  {
+    label: 'Onchain',
+    items: [
+      'Solidity',
+      'Foundry',
+      'Base',
+      'Farcaster',
+      'Zero-knowledge proofs',
+    ],
+  },
+  {
+    label: 'Working with people',
+    items: [
+      'Developer relations',
+      'Technical teaching',
+      'Workshops',
+      'Community building',
+    ],
+  },
+]

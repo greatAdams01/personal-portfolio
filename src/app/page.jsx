@@ -1,9 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { ContactButton } from '@/components/ContactButton'
 import { Container } from '@/components/Container'
 import { Lines } from '@/components/Lines'
 import { PhotoStrip } from '@/components/PhotoStrip'
+import { ProjectGrid } from '@/components/ProjectGrid'
+import { Section } from '@/components/Section'
 import { Counter } from '@/components/motion/Counter'
 import { Reveal } from '@/components/motion/Reveal'
 import {
@@ -13,7 +16,8 @@ import {
   WhatsAppIcon,
   XIcon,
 } from '@/components/SocialIcons'
-import { dimensions, experience, metrics } from '@/lib/profile'
+import { projects, talks } from '@/lib/projects'
+import { dimensions, experience, metrics, stack } from '@/lib/profile'
 
 function BriefcaseIcon(props) {
   return (
@@ -454,6 +458,76 @@ export default async function Home() {
       </Container>
       <PhotoStrip />
       <Container className="mt-24 md:mt-28">
+        <Section
+          title="About"
+          titleClassName="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100"
+        >
+          <Reveal>
+            <div className="max-w-2xl space-y-6 text-base text-zinc-600 dark:text-zinc-400">
+              <p>
+                I’m a multidisciplinary engineer working across full-stack
+                software, distributed systems, AI agents and privacy-preserving
+                cryptography. I like the whole arc of a product — the
+                architecture, the demo, and the person using it for the first
+                time.
+              </p>
+              <p>
+                Over the last few years I’ve written smart contracts for
+                Streamlivr and the DEPE mini app, built blockchain
+                infrastructure at Pay4Me, and shipped full-stack products like
+                VerifiedCreators. Today I lead development of VerifiedOnchain, a
+                zero-knowledge protocol for onchain verification.
+              </p>
+              <p>
+                Teaching runs alongside the engineering: 500+ developers
+                mentored, 1,000+ onboarded into Lisk as a DevRel Ambassador, and
+                a role in building the Web3 Port Harcourt community. I’m also
+                the founder of LB Labs and the driving force behind Lets Build
+                DAO.
+              </p>
+              <p>
+                Outside of work I’m exploring AI safety, robotics, IoT and
+                physical computing — and still taking apart anything that works.
+              </p>
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-500 transition hover:text-teal-600 dark:hover:text-teal-400"
+              >
+                More about me
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </Link>
+            </div>
+          </Reveal>
+        </Section>
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-700/40">
+          <h2 className="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100">
+            Selected work
+          </h2>
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-zinc-500 transition hover:text-teal-500 dark:text-zinc-400 dark:hover:text-teal-400"
+          >
+            All projects
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
+        </div>
+        <ProjectGrid projects={projects} columns={2} className="mt-10" />
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">
             <RecentTweets tweets={tweets} />
@@ -463,6 +537,107 @@ export default async function Home() {
             <Resume />
           </div>
         </div>
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-700/40">
+          <h2 className="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100">
+            Speaking
+          </h2>
+          <Link
+            href="/speaking"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-zinc-500 transition hover:text-teal-500 dark:text-zinc-400 dark:hover:text-teal-400"
+          >
+            All talks
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
+        </div>
+        <ol className="divide-y divide-zinc-100 dark:divide-zinc-700/40">
+          {talks.map((talk, index) => (
+            <Reveal as="li" key={talk.href} delay={index * 0.05}>
+              <a
+                href={talk.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 gap-y-1 py-5"
+              >
+                <span className="text-xs text-zinc-400 tabular-nums dark:text-zinc-500">
+                  {talk.year}
+                </span>
+                <span>
+                  <span className="block text-sm font-medium text-zinc-900 transition group-hover:text-teal-500 dark:text-zinc-100 dark:group-hover:text-teal-400">
+                    {talk.title}
+                  </span>
+                  <span className="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">
+                    {talk.event}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-zinc-300 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-500 dark:text-zinc-600"
+                >
+                  ↗
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </ol>
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
+        <Section
+          title="Stack"
+          titleClassName="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100"
+        >
+          <div className="space-y-8">
+            {stack.map((group) => (
+              <Reveal key={group.label}>
+                <h3 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                  {group.label}
+                </h3>
+                <ul role="list" className="mt-3 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-zinc-200/80 px-3.5 py-1.5 text-sm text-zinc-600 dark:border-zinc-700/70 dark:text-zinc-400"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
+        <Reveal>
+          <div className="rounded-2xl border border-zinc-100 p-6 sm:p-8 dark:border-zinc-700/40">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              Have something worth building?
+            </h2>
+            <p className="mt-3 max-w-xl text-base text-zinc-600 dark:text-zinc-400">
+              I’m always interested in a hard problem, a new community, or a
+              team that needs someone who can move between the layers. Tell me
+              what you’re working on.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <ContactButton />
+              <a
+                href="mailto:adamsgreat001@gmail.com"
+                className="text-sm font-medium text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition hover:text-teal-500 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-teal-400"
+              >
+                adamsgreat001@gmail.com
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </Container>
     </>
   )
