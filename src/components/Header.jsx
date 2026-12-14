@@ -277,7 +277,7 @@ function AvatarContainer({ className, ...props }) {
     <div
       className={clsx(
         className,
-        'h-10 w-10 rounded-full bg-white/90 p-0.5 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10',
+        'h-11 w-11 flex-none rounded-full bg-white/90 p-0.5 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10',
       )}
       {...props}
     />
@@ -295,10 +295,10 @@ function Avatar({ large = false, className, ...props }) {
       <Image
         src={avatarImage}
         alt=""
-        sizes={large ? '6rem' : '2.25rem'}
+        sizes={large ? '4.5rem' : '2.5rem'}
         className={clsx(
           'rounded-full bg-zinc-100 object-cover dark:bg-zinc-800',
-          large ? 'h-16 w-16' : 'h-9 w-9',
+          large ? 'h-18 w-18' : 'h-10 w-10',
         )}
         priority
       />
@@ -314,8 +314,10 @@ export function Header() {
   let isInitial = useRef(true)
 
   useEffect(() => {
+    isInitial.current = true
     let downDelay = avatarRef.current?.offsetTop ?? 0
     let upDelay = 64
+    let frame = 0
 
     function setProperty(property, value) {
       document.documentElement.style.setProperty(property, value)
@@ -372,7 +374,7 @@ export function Header() {
       }
 
       let fromScale = 1
-      let toScale = 36 / 64
+      let toScale = 40 / 72
       let fromX = 0
       let toX = 2 / 16
 
@@ -395,6 +397,17 @@ export function Header() {
 
       setProperty('--avatar-border-transform', borderTransform)
       setProperty('--avatar-border-opacity', scale === toScale ? '1' : '0')
+
+      let brandOpacity = clamp(
+        (downDelay * 0.6 - window.scrollY) / (downDelay * 0.18),
+        0,
+        1,
+      )
+      setProperty('--header-brand-opacity', String(brandOpacity))
+      setProperty(
+        '--header-brand-visibility',
+        brandOpacity === 0 ? 'hidden' : 'visible',
+      )
     }
 
     function updateStyles() {
@@ -403,13 +416,28 @@ export function Header() {
       isInitial.current = false
     }
 
+    function scheduleUpdate() {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        updateStyles()
+      })
+    }
+
+    function resize() {
+      downDelay = avatarRef.current?.offsetTop ?? 0
+      isInitial.current = true
+      scheduleUpdate()
+    }
+
     updateStyles()
-    window.addEventListener('scroll', updateStyles, { passive: true })
-    window.addEventListener('resize', updateStyles)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', resize)
 
     return () => {
-      window.removeEventListener('scroll', updateStyles)
-      window.removeEventListener('resize', updateStyles)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', resize)
     }
   }, [isHomePage])
 
@@ -429,20 +457,20 @@ export function Header() {
               className="order-last mt-[calc(--spacing(16)-(--spacing(3)))]"
             />
             <Container
-              className="top-0 order-last -mb-3 pt-3"
+              className="top-0 order-last -mb-2 pt-2 md:-mb-3.5 md:pt-3.5"
               style={{
                 position: 'var(--header-position)',
               }}
             >
               <div
-                className="top-(--avatar-top,--spacing(3)) w-full"
+                className="top-(--avatar-top,--spacing(2)) w-full md:top-(--avatar-top,--spacing(3.5))"
                 style={{
                   position: 'var(--header-inner-position)',
                 }}
               >
                 <div className="relative">
                   <AvatarContainer
-                    className="absolute top-3 left-0 origin-left transition-opacity"
+                    className="absolute top-3.5 left-0 origin-left"
                     style={{
                       opacity: 'var(--avatar-border-opacity, 0)',
                       transform: 'var(--avatar-border-transform)',
@@ -450,7 +478,7 @@ export function Header() {
                   />
                   <Avatar
                     large
-                    className="block h-16 w-16 origin-left"
+                    className="block h-18 w-18 origin-left"
                     style={{ transform: 'var(--avatar-image-transform)' }}
                   />
                 </div>
@@ -471,8 +499,14 @@ export function Header() {
               position: 'var(--header-inner-position)',
             }}
           >
-            <div className="relative flex gap-4">
+            <div className="relative flex items-center gap-4">
               <div className="flex flex-1 items-center gap-3">
+                {isHomePage && (
+                  <div
+                    aria-hidden="true"
+                    className="hidden h-11 w-12 flex-none lg:block"
+                  />
+                )}
                 {!isHomePage && (
                   <AvatarContainer>
                     <Avatar />
@@ -481,8 +515,10 @@ export function Header() {
                 <Link
                   href="/"
                   className={clsx(
-                    'pointer-events-auto text-sm font-semibold tracking-tight whitespace-nowrap text-zinc-800 transition-colors hover:text-teal-600 dark:text-zinc-100 dark:hover:text-teal-400',
-                    isHomePage ? 'md:hidden lg:block' : 'hidden lg:block',
+                    'pointer-events-auto relative isolate text-sm font-semibold tracking-tight whitespace-nowrap text-zinc-800 transition-colors before:absolute before:-inset-x-3 before:-inset-y-2 before:-z-10 before:rounded-full before:bg-white/95 before:backdrop-blur-sm hover:text-teal-600 dark:text-zinc-100 dark:before:bg-zinc-800/95 dark:hover:text-teal-400',
+                    isHomePage
+                      ? '[visibility:var(--header-brand-visibility,visible)] [opacity:var(--header-brand-opacity,1)] before:opacity-(--avatar-border-opacity,0) md:hidden lg:visible lg:block lg:opacity-100'
+                      : 'hidden before:opacity-100 lg:block',
                   )}
                 >
                   Great Adams<span className="text-teal-500">.</span>
