@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ContactButton } from '@/components/ContactButton'
 import { Container } from '@/components/Container'
 import { Lines } from '@/components/Lines'
+import { NameSignature } from '@/components/NameSignature'
 import { PhotoStrip } from '@/components/PhotoStrip'
 import { ProjectGrid } from '@/components/ProjectGrid'
 import { Section } from '@/components/Section'
@@ -17,7 +18,13 @@ import {
   XIcon,
 } from '@/components/SocialIcons'
 import { projects, talks } from '@/lib/projects'
-import { dimensions, experience, metrics, stack } from '@/lib/profile'
+import {
+  dimensions,
+  experience,
+  explorations,
+  metrics,
+  stack,
+} from '@/lib/profile'
 
 function BriefcaseIcon(props) {
   return (
@@ -130,6 +137,14 @@ function Role({ role, index }) {
             </dd>
           </>
         ) : null}
+        {role.summary && (
+          <>
+            <dt className="sr-only">Contribution</dt>
+            <dd className="mt-2 w-full text-xs text-zinc-500 dark:text-zinc-400">
+              {role.summary}
+            </dd>
+          </>
+        )}
       </dl>
     </Reveal>
   )
@@ -400,6 +415,9 @@ export default async function Home() {
     <>
       <Container className="mt-9">
         <div className="max-w-2xl">
+          <p className="fade-up mb-4 text-base font-medium text-zinc-600 dark:text-zinc-400">
+            Hi, I’m Great Adams.
+          </p>
           <Lines
             lines={[
               'Engineering is my profession.',
@@ -528,6 +546,10 @@ export default async function Home() {
       </Container>
 
       <Container className="mt-24 md:mt-28">
+        <NameSignature />
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">
             <RecentTweets tweets={tweets} />
@@ -612,6 +634,26 @@ export default async function Home() {
                 </ul>
               </Reveal>
             ))}
+            <div className="border-t border-zinc-100 pt-8 dark:border-zinc-700/40">
+              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                On my workbench
+              </h3>
+              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                Open questions and areas I’m exploring—not finished products.
+              </p>
+              <dl className="mt-6 space-y-5">
+                {explorations.map((item) => (
+                  <div key={item.title}>
+                    <dt className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                      {item.title}
+                    </dt>
+                    <dd className="mt-1 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
+                      {item.description}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </Section>
       </Container>
@@ -627,6 +669,37 @@ export default async function Home() {
               team that needs someone who can move between the layers. Tell me
               what you’re working on.
             </p>
+            <ul className="mt-6 grid gap-5 border-t border-zinc-100 pt-6 sm:grid-cols-3 dark:border-zinc-700/40">
+              {[
+                {
+                  title: 'Product engineering',
+                  text: 'From full-stack applications to contracts and protocol infrastructure.',
+                  href: '/projects',
+                },
+                {
+                  title: 'Technical education',
+                  text: 'Practical workshops, product demos and talks that make complex ideas usable.',
+                  href: '/speaking',
+                },
+                {
+                  title: 'Developer ecosystems',
+                  text: 'Community programmes, developer onboarding and partnerships.',
+                  href: '/about',
+                },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm font-semibold text-zinc-800 transition-colors hover:text-teal-600 dark:text-zinc-100 dark:hover:text-teal-400"
+                  >
+                    {item.title}
+                  </Link>
+                  <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                    {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <ContactButton />
               <a

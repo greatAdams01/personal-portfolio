@@ -12,9 +12,12 @@ import {
   PopoverPanel,
 } from '@headlessui/react'
 import clsx from 'clsx'
+import { motion } from 'motion/react'
 
 import { Container } from '@/components/Container'
 import { useContact } from '@/contexts/ContactContext'
+import { primaryNavigation } from '@/lib/navigation'
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion'
 import avatarImage from '@/images/pfp.jpg'
 
 function CloseIcon(props) {
@@ -79,10 +82,26 @@ function MoonIcon(props) {
 }
 
 function MobileNavItem({ href, children }) {
+  const isActive = usePathname() === href
+
   return (
     <li>
-      <PopoverButton as={Link} href={href} className="block py-2">
+      <PopoverButton
+        as={Link}
+        href={href}
+        aria-current={isActive ? 'page' : undefined}
+        className={clsx(
+          'flex items-center justify-between py-3',
+          isActive && 'font-semibold text-teal-600 dark:text-teal-400',
+        )}
+      >
         {children}
+        {isActive && (
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-current"
+          />
+        )}
       </PopoverButton>
     </li>
   )
@@ -90,7 +109,7 @@ function MobileNavItem({ href, children }) {
 
 function MobileNavigation(props) {
   const { setIsOpen } = useContact()
-  
+
   return (
     <Popover {...props}>
       <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
@@ -104,36 +123,44 @@ function MobileNavigation(props) {
       <PopoverPanel
         focus
         transition
-        className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-white p-8 ring-1 ring-zinc-900/5 duration-150 data-closed:scale-95 data-closed:opacity-0 data-enter:ease-out data-leave:ease-in dark:bg-zinc-900 dark:ring-zinc-800"
+        className="fixed inset-x-4 top-8 z-50 max-h-[calc(100dvh-4rem)] origin-top-right overflow-y-auto rounded-3xl bg-white p-8 ring-1 ring-zinc-900/5 duration-200 ease-out data-closed:scale-95 data-closed:opacity-0 motion-reduce:transition-none dark:bg-zinc-900 dark:ring-zinc-800"
       >
-        <div className="flex flex-row-reverse items-center justify-between">
-          <PopoverButton aria-label="Close menu" className="-m-1 p-1">
-            <CloseIcon className="h-6 w-6 text-zinc-500 dark:text-zinc-400" />
-          </PopoverButton>
-          <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            Navigation
-          </h2>
-        </div>
-        <nav className="mt-6">
-          <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-            <MobileNavItem href="/about">About</MobileNavItem>
-            <MobileNavItem href="/projects">Projects</MobileNavItem>
-            <MobileNavItem href="/speaking">Speaking</MobileNavItem>
-            <li>
-              <PopoverButton
-                as="button"
-                onClick={() => {
-                  setIsOpen(true)
-                  // Close mobile menu
-                  document.querySelector('[aria-label="Close menu"]')?.click()
-                }}
-                className="block w-full text-left py-2 font-semibold text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300 cursor-pointer"
-              >
-                Contact
+        {({ close }) => (
+          <>
+            <div className="flex flex-row-reverse items-center justify-between">
+              <PopoverButton aria-label="Close menu" className="-m-1 p-1">
+                <CloseIcon className="h-6 w-6 text-zinc-500 dark:text-zinc-400" />
               </PopoverButton>
-            </li>
-          </ul>
-        </nav>
+              <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                Great Adams
+              </h2>
+            </div>
+            <nav aria-label="Mobile navigation" className="mt-6">
+              <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
+                {primaryNavigation.map((item) => (
+                  <MobileNavItem key={item.href} href={item.href}>
+                    {item.label}
+                  </MobileNavItem>
+                ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      close()
+                      setIsOpen(true)
+                    }}
+                    className="block w-full cursor-pointer py-3 text-left font-semibold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+                  >
+                    Contact
+                  </button>
+                </li>
+              </ul>
+            </nav>
+            <p className="mt-6 border-t border-zinc-100 pt-5 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+              Engineer, educator and builder. Based in Port Harcourt, Nigeria.
+            </p>
+          </>
+        )}
       </PopoverPanel>
     </Popover>
   )
@@ -141,22 +168,52 @@ function MobileNavigation(props) {
 
 function NavItem({ href, children }) {
   let isActive = usePathname() === href
+  const reduceMotion = usePrefersReducedMotion()
 
   return (
     <li>
       <Link
         href={href}
+        aria-current={isActive ? 'page' : undefined}
+        aria-label={href === '/' ? 'Home' : undefined}
         className={clsx(
-          'relative block px-3 py-2 transition',
+          'nav-item relative flex min-h-10 items-center rounded-full px-3 py-2 transition-colors duration-150',
           isActive
-            ? 'text-teal-500 dark:text-teal-400'
-            : 'hover:text-teal-500 dark:hover:text-teal-400',
+            ? 'text-teal-700 dark:text-teal-300'
+            : 'hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-700/50 dark:hover:text-white',
         )}
       >
-        {children}
         {isActive && (
-          <span className="absolute inset-x-1 -bottom-px h-px bg-linear-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0" />
+          <motion.span
+            layoutId="primary-nav-active"
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full bg-teal-500/10 ring-1 ring-teal-500/10 ring-inset dark:bg-teal-400/10"
+            transition={{
+              duration: reduceMotion ? 0 : 0.2,
+              ease: [0.23, 1, 0.32, 1],
+            }}
+          />
         )}
+        <span className="relative">
+          {href === '/' ? (
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className="h-4 w-4"
+            >
+              <path
+                d="m3 8 7-5.5L17 8v8.5H12v-5H8v5H3V8Z"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          ) : (
+            children
+          )}
+        </span>
       </Link>
     </li>
   )
@@ -164,17 +221,20 @@ function NavItem({ href, children }) {
 
 function DesktopNavigation(props) {
   const { setIsOpen } = useContact()
-  
+
   return (
-    <nav {...props}>
-      <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/about">About</NavItem>
-        <NavItem href="/projects">Projects</NavItem>
-        <NavItem href="/speaking">Speaking</NavItem>
+    <nav aria-label="Primary navigation" {...props}>
+      <ul className="flex items-center gap-0.5 rounded-full bg-white/95 p-1.5 text-sm font-medium text-zinc-700 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-md dark:bg-zinc-800/95 dark:text-zinc-300 dark:ring-white/10">
+        {primaryNavigation.map((item) => (
+          <NavItem key={item.href} href={item.href}>
+            {item.label}
+          </NavItem>
+        ))}
         <li>
           <button
             onClick={() => setIsOpen(true)}
-            className="relative block px-3 py-2 transition cursor-pointer font-semibold text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
+            type="button"
+            className="min-h-10 cursor-pointer rounded-full bg-zinc-800 px-4 py-2 font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-zinc-700 active:scale-[0.97] dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
           >
             Contact
           </button>
@@ -412,12 +472,21 @@ export function Header() {
             }}
           >
             <div className="relative flex gap-4">
-              <div className="flex flex-1">
+              <div className="flex flex-1 items-center gap-3">
                 {!isHomePage && (
                   <AvatarContainer>
                     <Avatar />
                   </AvatarContainer>
                 )}
+                <Link
+                  href="/"
+                  className={clsx(
+                    'pointer-events-auto text-sm font-semibold tracking-tight whitespace-nowrap text-zinc-800 transition-colors hover:text-teal-600 dark:text-zinc-100 dark:hover:text-teal-400',
+                    isHomePage ? 'md:hidden lg:block' : 'hidden lg:block',
+                  )}
+                >
+                  Great Adams<span className="text-teal-500">.</span>
+                </Link>
               </div>
               <div className="flex flex-1 justify-end md:justify-center">
                 <MobileNavigation className="pointer-events-auto md:hidden" />

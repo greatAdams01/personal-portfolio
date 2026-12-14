@@ -91,6 +91,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .name-ink {
+    clip-path: none !important;
+  }
+
+  .nav-item {
+    transition: none;
+  }
+
   .rise,
   .fade-up {
     animation: none !important;

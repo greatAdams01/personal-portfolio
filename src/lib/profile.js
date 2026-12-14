@@ -65,6 +65,8 @@ export const experience = [
     company: 'VerifiedCreators',
     title: 'Full-stack Engineer',
     logo: logoVerified,
+    summary:
+      'Full-stack product development across user-facing applications and backend services.',
     start: '2023',
     end: 'Present',
   },
@@ -72,6 +74,8 @@ export const experience = [
     company: 'Lisk',
     title: 'DevRel Ambassador',
     logo: logoLisk,
+    summary:
+      'Workshops, meetups and developer education, helping 1,000+ developers enter the ecosystem.',
     start: '2024',
     end: '2025',
   },
@@ -79,6 +83,7 @@ export const experience = [
     company: 'Pay4Me',
     title: 'Blockchain Engineer',
     logo: logoPay4Me,
+    summary: 'Built blockchain infrastructure for a fintech product.',
     start: '2023',
     end: '2024',
   },
@@ -87,6 +92,8 @@ export const experience = [
     title: 'Blockchain & JavaScript Tutor',
     logo: null,
     monogram: 'B',
+    summary:
+      'Volunteered as a Blockchain and JavaScript tutor, teaching developers through practical sessions.',
     start: '2022',
     end: '2025',
   },
@@ -94,8 +101,28 @@ export const experience = [
     company: 'Ensio Creative',
     title: 'Full Stack Developer',
     logo: logoEnsio,
+    summary:
+      'Built web applications and APIs before moving deeper into distributed systems.',
     start: '2020',
     end: '2023',
+  },
+]
+
+export const explorations = [
+  {
+    title: 'AI & agentic systems',
+    description:
+      'How can autonomous software stay useful, understandable and safe? Exploring agentic systems alongside AI safety.',
+  },
+  {
+    title: 'Cryptography & privacy',
+    description:
+      'Zero-knowledge verification through VerifiedOnchain: proving what matters without exposing everything else.',
+  },
+  {
+    title: 'Robotics & physical computing',
+    description:
+      'Following the connection between software, sensors and the physical world through robotics and IoT.',
   },
 ]
 

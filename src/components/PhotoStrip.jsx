@@ -26,7 +26,7 @@ export function PhotoStrip() {
   const x = useTransform(scrollYProgress, [0, 1], [22, -22])
 
   return (
-    <div ref={ref} className="mt-16 sm:mt-20">
+    <div ref={ref} className="mt-16 overflow-x-clip sm:mt-20">
       <motion.div
         className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8"
         style={reduceMotion ? undefined : { x }}

@@ -18,9 +18,15 @@ export function Layout({ children }) {
         </div>
       </div>
       <ScrollProgress />
-      <div className="relative flex w-full flex-col">
+      <a
+        href="#main-content"
+        className="sr-only z-[80] rounded-lg bg-zinc-900 px-4 py-3 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >
+        Skip to content
+      </a>
+      <div id="top" className="relative flex w-full flex-col">
         <Header />
-        <main className="flex-auto">
+        <main id="main-content" tabIndex={-1} className="flex-auto">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
