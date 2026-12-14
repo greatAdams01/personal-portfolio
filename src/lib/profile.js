@@ -2,6 +2,9 @@ import logoEnsio from '@/images/logos/ensio.png'
 import logoLisk from '@/images/logos/lisk.png'
 import logoPay4Me from '@/images/logos/pay4me.jpeg'
 import logoVerified from '@/images/logos/vcIcon.svg'
+import capyLogo from '@/images/logos/capy.png'
+import boderlessLogo from '@/images/logos/BLOGO1.svg'
+import { summary } from 'motion/react-client'
 
 export const metrics = [
   {
@@ -54,12 +57,12 @@ export const dimensions = [
 
 export const experience = [
   {
-    company: 'Capy',
-    title: 'Engineer',
-    logo: null,
-    monogram: 'C',
-    start: null,
-    end: null,
+    company: 'Capy AI',
+    title: 'Ambassador',
+    logo: capyLogo,
+    summary: 'I develop and build real software with Capy and share what they learn with other developers.',
+    start: 2026,
+    end: 'Present',
   },
   {
     company: 'VerifiedCreators',
@@ -90,8 +93,7 @@ export const experience = [
   {
     company: 'Borderless Dev Hub',
     title: 'Blockchain & JavaScript Tutor',
-    logo: null,
-    monogram: 'B',
+    logo: boderlessLogo,
     summary:
       'Volunteered as a Blockchain and JavaScript tutor, teaching developers through practical sessions.',
     start: '2022',
