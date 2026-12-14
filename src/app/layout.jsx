@@ -1,7 +1,15 @@
+import { Lexend } from 'next/font/google'
+
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
 
 import '@/styles/tailwind.css'
+
+const lexend = Lexend({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-lexend',
+})
 
 export const metadata = {
   title: {
@@ -21,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`${lexend.variable} h-full font-sans antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

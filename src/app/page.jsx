@@ -191,226 +191,7 @@ function Dimensions() {
   )
 }
 
-function formatTweetDate(dateString) {
-  const date = new Date(dateString)
-  const now = new Date()
-  const diffInSeconds = Math.floor((now - date) / 1000)
-
-  if (diffInSeconds < 60) return 'just now'
-  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`
-  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`
-  if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)}d ago`
-
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
-  })
-}
-
-function TweetCard({ tweet }) {
-  const tweetUrl = `https://twitter.com/greatAdams01/status/${tweet.id}`
-  const images = tweet.media?.filter((media) => media.type === 'photo') || []
-
-  return (
-    <a
-      href={tweetUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block rounded-2xl border border-zinc-100 p-6 transition duration-500 hover:-translate-y-0.5 hover:border-zinc-200 dark:border-zinc-700/40 dark:hover:border-zinc-700"
-    >
-      <div className="flex items-start gap-4">
-        <XIcon className="mt-1 h-5 w-5 flex-none fill-zinc-500" />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm break-words whitespace-pre-wrap text-zinc-600 dark:text-zinc-400">
-            {tweet.text}
-          </p>
-
-          {images.length > 0 && (
-            <div
-              className={`mt-4 grid gap-2 ${
-                images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
-              }`}
-            >
-              {images.slice(0, 4).map((image, index) => {
-                const isFirstInThree = images.length === 3 && index === 0
-
-                return (
-                  <div
-                    key={image.media_key || index}
-                    className={`relative overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800 ${
-                      images.length === 1
-                        ? 'aspect-video'
-                        : isFirstInThree
-                          ? 'col-span-2 aspect-video'
-                          : 'aspect-square'
-                    }`}
-                  >
-                    <Image
-                      src={image.url || image.preview_image_url}
-                      alt={image.alt_text || `Image ${index + 1} from tweet`}
-                      fill
-                      className="object-cover transition-transform duration-700 hover:scale-[1.02]"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                    {index === 3 && images.length > 4 && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                        <span className="text-sm font-medium text-white">
-                          +{images.length - 4} more
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          )}
-
-          <div className="mt-4 flex items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
-            <time dateTime={tweet.created_at}>
-              {formatTweetDate(tweet.created_at)}
-            </time>
-            {tweet.public_metrics ? (
-              <>
-                {tweet.public_metrics.like_count > 0 && (
-                  <span>{tweet.public_metrics.like_count} likes</span>
-                )}
-                {tweet.public_metrics.retweet_count > 0 && (
-                  <span>{tweet.public_metrics.retweet_count} retweets</span>
-                )}
-              </>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </a>
-  )
-}
-
-function RecentTweets({ tweets }) {
-  if (!tweets || tweets.length === 0) {
-    return (
-      <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
-        <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-          <XIcon className="h-6 w-6 flex-none" />
-          <span className="ml-3">Recent Posts</span>
-        </h2>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-          No posts available at the moment.
-        </p>
-      </div>
-    )
-  }
-
-  return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <XIcon className="h-6 w-6 fill-zinc-500" />
-        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-          Recent Posts
-        </h2>
-      </div>
-      <div className="space-y-6">
-        {tweets.map((tweet, index) => (
-          <Reveal key={tweet.id} delay={Math.min(index * 0.05, 0.2)}>
-            <TweetCard tweet={tweet} />
-          </Reveal>
-        ))}
-      </div>
-      <a
-        href="https://twitter.com/greatAdams01"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block text-sm text-teal-500 transition hover:text-teal-600 dark:hover:text-teal-400"
-      >
-        View all posts on X →
-      </a>
-    </div>
-  )
-}
-
-async function getTweets() {
-  try {
-    const BEARER_TOKEN = process.env.X_BEARER_TOKEN
-
-    if (!BEARER_TOKEN) {
-      console.warn('X_BEARER_TOKEN not configured')
-      return []
-    }
-
-    const { TwitterApi } = await import('twitter-api-v2')
-    const client = new TwitterApi(BEARER_TOKEN)
-    const readOnlyClient = client.readOnly
-
-    const user = await readOnlyClient.v2.userByUsername('greatAdams01', {
-      'user.fields': ['id', 'name', 'username'],
-    })
-
-    if (!user.data) {
-      console.warn('User greatAdams01 not found')
-      return []
-    }
-
-    const tweets = await readOnlyClient.v2.userTimeline(user.data.id, {
-      max_results: 5,
-      exclude: ['replies', 'retweets'],
-      'tweet.fields': ['created_at', 'public_metrics', 'text', 'attachments'],
-      expansions: ['attachments.media_keys'],
-      'media.fields': [
-        'type',
-        'url',
-        'preview_image_url',
-        'alt_text',
-        'width',
-        'height',
-      ],
-    })
-
-    const mediaMap = {}
-    if (tweets.data.includes?.media) {
-      tweets.data.includes.media.forEach((media) => {
-        mediaMap[media.media_key] = media
-      })
-    }
-
-    return (tweets.data.data || []).map((tweet) => {
-      const media = []
-      if (tweet.attachments?.media_keys) {
-        tweet.attachments.media_keys.forEach((key) => {
-          if (mediaMap[key]) {
-            media.push(mediaMap[key])
-          }
-        })
-      }
-      return { ...tweet, media }
-    })
-  } catch (error) {
-    if (
-      error.code === 429 ||
-      error?.rateLimit ||
-      error?.message?.includes('429')
-    ) {
-      if (process.env.NODE_ENV === 'development') {
-        console.warn(
-          'Twitter API rate limit exceeded. Tweets temporarily unavailable.',
-        )
-      }
-      return []
-    }
-
-    if (error.message && !error.message.includes('429')) {
-      console.error('Error fetching tweets:', error.message)
-    }
-
-    return []
-  }
-}
-
-export const revalidate = 3600
-
-export default async function Home() {
-  const tweets = await getTweets()
-
+export default function Home() {
   return (
     <>
       <Container className="mt-9">
@@ -533,7 +314,7 @@ export default async function Home() {
             href="/projects"
             className="group inline-flex items-center gap-1 text-sm font-medium text-zinc-500 transition hover:text-teal-500 dark:text-zinc-400 dark:hover:text-teal-400"
           >
-            All projects
+            View projects
             <span
               aria-hidden="true"
               className="transition-transform duration-300 group-hover:translate-x-1"
@@ -542,7 +323,11 @@ export default async function Home() {
             </span>
           </Link>
         </div>
-        <ProjectGrid projects={projects} columns={2} className="mt-10" />
+        <ProjectGrid
+          projects={projects.slice(0, 3)}
+          columns={2}
+          className="mt-10"
+        />
       </Container>
 
       <Container className="mt-24 md:mt-28">
@@ -551,10 +336,7 @@ export default async function Home() {
 
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <div className="flex flex-col gap-16">
-            <RecentTweets tweets={tweets} />
-            <Dimensions />
-          </div>
+          <Dimensions />
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             <Resume />
           </div>
