@@ -95,8 +95,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .name-ink {
-    clip-path: none !important;
+  .name-band {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .name-accent {
+    opacity: 0 !important;
   }
 
   .nav-item {

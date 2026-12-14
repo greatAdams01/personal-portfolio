@@ -27,31 +27,31 @@ export const metrics = [
 export const dimensions = [
   {
     id: 'engineer',
-    title: 'The Engineer',
+    title: 'Product engineering',
     summary:
-      'Shipping production software and digging into the systems underneath it.',
+      'I build web applications, APIs and onchain infrastructure, connecting the user-facing product to the systems behind it.',
+    evidence:
+      'Full-stack at VerifiedCreators. Blockchain infrastructure at Pay4Me.',
     href: '/projects',
+    cta: 'Explore my projects',
   },
   {
     id: 'educator',
-    title: 'The Educator',
+    title: 'Developer education & advocacy',
     summary:
-      'Teaching 500+ developers and turning dense ideas into working demos.',
+      'I turn technical ideas into practical workshops, working demos and resources that help developers get started.',
+    evidence: '500+ developers mentored. 1,000+ onboarded at Lisk.',
     href: '/speaking',
+    cta: 'See my talks',
   },
   {
     id: 'builder',
-    title: 'The Builder',
+    title: 'Community & ecosystem building',
     summary:
-      'Starting companies, convening communities, and growing ecosystems.',
+      'I bring builders together through communities, events and hands-on collaboration, alongside building products of my own.',
+    evidence: 'LB Labs, Lets Build DAO and Web3 Port Harcourt.',
     href: '/about',
-  },
-  {
-    id: 'explorer',
-    title: 'The Explorer',
-    summary:
-      'Following curiosity into AI, cryptography, robotics and physical computing.',
-    href: '/about#explorer',
+    cta: 'More about my journey',
   },
 ]
 
@@ -60,7 +60,8 @@ export const experience = [
     company: 'Capy AI',
     title: 'Ambassador',
     logo: capyLogo,
-    summary: 'I develop and build real software with Capy and share what they learn with other developers.',
+    summary:
+      'I build software with Capy and share what I learn with other developers.',
     start: 2026,
     end: 'Present',
   },

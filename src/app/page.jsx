@@ -26,48 +26,6 @@ import {
   stack,
 } from '@/lib/profile'
 
-function BriefcaseIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="M2.75 9.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z"
-        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
-      />
-      <path
-        d="M3 14.25h6.249c.484 0 .952-.002 1.316.319l.777.682a.996.996 0 0 0 1.316 0l.777-.682c.364-.32.832-.319 1.316-.319H21M8.75 6.5V4.75a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2V6.5"
-        className="stroke-zinc-400 dark:stroke-zinc-500"
-      />
-    </svg>
-  )
-}
-
-function CodeIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="m8 8-4 4 4 4M16 8l4 4-4 4M12 3l-2 18"
-        className="stroke-zinc-400 dark:stroke-zinc-500"
-      />
-    </svg>
-  )
-}
-
 function SocialLink({ icon: Icon, ...props }) {
   return (
     <Link className="group -m-1 p-1" {...props}>
@@ -97,17 +55,15 @@ function Impact() {
   )
 }
 
-function Role({ role, index }) {
-  let hasDates = Boolean(role.start)
-
+function Role({ role }) {
   return (
-    <Reveal as="li" delay={index * 0.05} className="group flex gap-4">
-      <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-lg shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 transition duration-300 group-hover:ring-teal-500/40 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0 dark:group-hover:border-teal-400/30">
+    <li className="flex gap-4 py-6 first:pt-0 last:pb-0">
+      <div className="mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-zinc-900/5 dark:bg-zinc-800 dark:ring-white/10">
         {role.logo ? (
           <Image
             src={role.logo}
             alt=""
-            className="h-7 w-7 rounded-lg transition-transform duration-300 group-hover:scale-105"
+            className="h-7 w-7 rounded-lg"
             unoptimized
           />
         ) : (
@@ -116,78 +72,96 @@ function Role({ role, index }) {
           </span>
         )}
       </div>
-      <dl className="flex flex-auto flex-wrap gap-x-2">
-        <dt className="sr-only">Company</dt>
-        <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
-          {role.company}
-        </dd>
-        <dt className="sr-only">Role</dt>
-        <dd className="text-xs text-zinc-500 dark:text-zinc-400">
-          {role.title}
-        </dd>
-        {hasDates ? (
-          <>
-            <dt className="sr-only">Date</dt>
-            <dd
-              className="ml-auto text-xs text-zinc-400 tabular-nums dark:text-zinc-500"
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+            {role.company}
+          </h3>
+          {role.start && (
+            <p
+              className="flex-none text-xs text-zinc-500 tabular-nums dark:text-zinc-400"
               aria-label={`${role.start} until ${role.end}`}
             >
-              <time>{role.start}</time> <span aria-hidden="true">—</span>{' '}
-              <time>{role.end}</time>
-            </dd>
-          </>
-        ) : null}
+              <time dateTime={String(role.start)}>{role.start}</time>
+              <span aria-hidden="true"> — </span>
+              {role.end === 'Present' ? (
+                <span>{role.end}</span>
+              ) : (
+                <time dateTime={String(role.end)}>{role.end}</time>
+              )}
+            </p>
+          )}
+        </div>
+        <p className="mt-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          {role.title}
+        </p>
         {role.summary && (
-          <>
-            <dt className="sr-only">Contribution</dt>
-            <dd className="mt-2 w-full text-xs text-zinc-500 dark:text-zinc-400">
-              {role.summary}
-            </dd>
-          </>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            {role.summary}
+          </p>
         )}
-      </dl>
-    </Reveal>
+      </div>
+    </li>
   )
 }
 
 function Resume() {
   return (
-    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <BriefcaseIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Work</span>
-      </h2>
-      <ol className="mt-6 space-y-4">
-        {experience.map((role, roleIndex) => (
-          <Role key={role.company} role={role} index={roleIndex} />
+    <section aria-labelledby="work-heading">
+      <div className="border-b border-zinc-100 pb-4 dark:border-zinc-700/40">
+        <h2
+          id="work-heading"
+          className="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100"
+        >
+          Work
+        </h2>
+        <p className="mt-3 max-w-lg text-sm text-zinc-600 dark:text-zinc-400">
+          Engineering roles, developer advocacy and hands-on teaching.
+        </p>
+      </div>
+      <ol className="mt-6 divide-y divide-zinc-100 dark:divide-zinc-700/40">
+        {experience.map((role) => (
+          <Role key={role.company} role={role} />
         ))}
       </ol>
-    </div>
+    </section>
   )
 }
 
 function Dimensions() {
   return (
-    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <CodeIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">What I do</span>
+    <section
+      aria-labelledby="capabilities-heading"
+      className="rounded-2xl border border-zinc-100 p-6 sm:p-8 dark:border-zinc-700/40"
+    >
+      <h2
+        id="capabilities-heading"
+        className="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100"
+      >
+        What I do
       </h2>
-      <ul className="mt-6 space-y-5">
-        {dimensions.map((dimension, index) => (
-          <Reveal as="li" key={dimension.id} delay={index * 0.06}>
-            <Link href={dimension.href} className="group block">
-              <p className="text-sm font-medium text-zinc-800 transition group-hover:text-teal-500 dark:text-zinc-100 dark:group-hover:text-teal-400">
-                {dimension.title}
-              </p>
-              <p className="mt-1 text-xs text-zinc-500 transition group-hover:text-zinc-600 dark:text-zinc-400 dark:group-hover:text-zinc-300">
-                {dimension.summary}
-              </p>
+      <ul className="mt-6 divide-y divide-zinc-100 dark:divide-zinc-700/40">
+        {dimensions.map((dimension) => (
+          <li key={dimension.id} className="py-6 first:pt-0 last:pb-0">
+            <h3 className="text-base font-medium text-zinc-800 dark:text-zinc-100">
+              {dimension.title}
+            </h3>
+            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+              {dimension.summary}
+            </p>
+            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+              {dimension.evidence}
+            </p>
+            <Link
+              href={dimension.href}
+              className="mt-3 inline-flex text-sm font-medium text-teal-600 transition-colors duration-150 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+            >
+              {dimension.cta}
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 
@@ -306,6 +280,13 @@ export default function Home() {
       </Container>
 
       <Container className="mt-24 md:mt-28">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+          <Resume />
+          <Dimensions />
+        </div>
+      </Container>
+
+      <Container className="mt-24 md:mt-28">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-700/40">
           <h2 className="text-lg font-semibold text-zinc-800 sm:text-xl dark:text-zinc-100">
             Selected work
@@ -330,18 +311,7 @@ export default function Home() {
         />
       </Container>
 
-      <Container className="mt-24 md:mt-28">
-        <NameSignature />
-      </Container>
-
-      <Container className="mt-24 md:mt-28">
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <Dimensions />
-          <div className="space-y-10 lg:pl-16 xl:pl-24">
-            <Resume />
-          </div>
-        </div>
-      </Container>
+      <NameSignature />
 
       <Container className="mt-24 md:mt-28">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-700/40">
