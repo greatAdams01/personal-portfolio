@@ -2,12 +2,73 @@ import logoDepe from '@/images/logos/depe.png'
 import logoLBAcademy from '@/images/logos/lbdao.jpg'
 import logoStreamlivr from '@/images/logos/streamlivr.jpg'
 import logoTraddify from '@/images/logos/traddify.jpg'
+import tideIntel from '@/images/logos/tideintel.png'
+import indieVibeHouseParty from '@/images/logos/indie.svg'
+import olenixLounge from '@/images/logos/oleix.png'
+import edcenta from '@/images/logos/edcenta.webp'
+import infoland from '@/images/logos/Infoland.png'
+import leetlogic from '@/images/logos/leet.png'
 
 export const projects = [
   {
+    name: 'Leetlogic Global',
+    kind: 'Sell local. Reach global.',
+    year: 2026,
+    description:
+      `Leetlogic connects Nigerian farmers directly to buyers across Nigeria and abroad. List your produce, set your price, and get paid—no middlemen.`,
+    link: { href: 'https://leetlogicglobal.netlify.app/', label: 'Leetlogic Global' },
+    logo: leetlogic,
+  },
+  {
+    name: 'Infoland',
+    kind: 'Comprehensive News Coverage',
+    year: 2025,
+    description:
+      `Stay informed and entertained with Infoland, your comprehensive news and content app. Get instant access to the latest stories, breaking news, and trending topics across multiple categories, all in one beautifully designed mobile experience.`,
+    link: { href: 'https://play.google.com/store/apps/details?id=com.anonymous.Infoland&pli=1', label: 'Infoland' },
+    logo: infoland,
+  },
+  {
+    name: 'TideIntel',
+    kind: 'Water intelligence product',
+    year: 2026,
+    description:
+      `We’re building better maps, field observations, and incident records
+for the people who navigate and respond on our waterways.`,
+    link: { href: 'https://tideintel.netlify.app/', label: 'tideintel.netlify.app' },
+    logo: tideIntel,
+  },
+  {
+    name: 'IndieVibeHouseParty',
+    kind: 'Live music collective ',
+    year: 2026,
+    description:
+      `Indie Vibe House Party is a live music collective that curates intimate events, supports independent artists, and fosters a vibrant community of music lovers.`,
+    link: { href: 'https://indievibehouseparty.live/', label: 'indievibehouseparty.live' },
+    logo: indieVibeHouseParty,
+  },
+  {
+    name: 'Olenix Lounge',
+    kind: 'A Lagos cocktail bar& lounge',
+    year: 2026,
+    description:
+      `Located in Sangotedo, Olenix is a lounge & cocktail bar with premium spirits and robust culinary offerings.`,
+    link: { href: 'https://olenixlounge.com/', label: 'olenixlounge.com' },
+    logo: olenixLounge,
+  },
+  {
+    name: 'Edcenta',
+    kind: 'Education platform',
+    year: 2025,
+    description:
+      `Edcenta connects Students, Parents, Tutors, and Schools in one comprehensive platform to ensure real academic progress, Homework Buddy support, live EV Connect virtual classrooms, and cash rewards with complete confidence.`,
+    link: { href: 'https://edcenta.netlify.app/', label: 'edcenta.netlify.app' },
+    logo: edcenta,
+  },
+  {
     name: 'Traddify',
     kind: 'Consumer product',
-    year: 'Web app',
+    year: 2023,
     description:
       'A platform for creating and managing your own trading cards — design, collect and trade without a middleman.',
     link: { href: 'https://traddify.com/', label: 'traddify.com' },
@@ -16,7 +77,7 @@ export const projects = [
   {
     name: 'DEPE',
     kind: 'Mini app & community',
-    year: 'Farcaster · Base',
+    year: 2025,
     description:
       'A decentralised meme contest arena where creators submit work, compete and earn rewards inside Farcaster and Base.',
     link: { href: 'https://miniapp.depe.online/', label: 'depe.online' },
@@ -25,7 +86,7 @@ export const projects = [
   {
     name: 'Streamlivr',
     kind: 'Creator platform',
-    year: 'Streaming',
+    year: 2024,
     description:
       'A place to stream video to the world and earn crypto for the work — creator monetisation without the platform tax.',
     link: { href: 'https://streamlivr.com/', label: 'streamlivr.com' },
@@ -34,7 +95,7 @@ export const projects = [
   {
     name: 'LB Academy',
     kind: 'Education',
-    year: 'Lets Build DAO',
+    year: 2024,
     description:
       'A learning platform that teaches blockchain fundamentals and rewards progress — education as an onramp, not a paywall.',
     link: { href: 'https://academy.lbdao.xyz/', label: 'academy.lbdao.xyz' },
