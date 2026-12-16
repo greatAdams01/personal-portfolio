@@ -8,11 +8,30 @@ import olenixLounge from '@/images/logos/oleix.png'
 import edcenta from '@/images/logos/edcenta.webp'
 import infoland from '@/images/logos/Infoland.png'
 import leetlogic from '@/images/logos/leet.png'
+import logoVerified from '@/images/logos/vcIcon.svg'
 
 export const projects = [
   {
+    name: 'VerifiedCreators.io',
+    short: 'Scale your brand with verified viral creators trusted by millions.',
+    year: 2026,
+    description:
+      `Empowering brands through creators whose authenticity can't be faked and whose influence can be trusted.`,
+    link: { href: 'https://verifiedcreators.io/', label: 'VerifiedCreators.io' },
+    logo: logoVerified,
+  },
+  {
+    name: 'Verifiedonchain.xyz',
+    short: 'Onchain identity verification protocol without KYC',
+    year: 2026,
+    description:
+      `Powered by zk-SNARKs, Arcuim MPC, and proof of humanity, VerifiedOnchain is the easiest and most private way to verify the identity of anyone.`,
+    link: { href: 'https://demo.verifiedonchain.xyz/', label: 'verifiedonchain' },
+    logo: logoVerified,
+  },
+  {
     name: 'Leetlogic Global',
-    kind: 'Sell local. Reach global.',
+    short: 'Sell local. Reach global.',
     year: 2026,
     description:
       `Leetlogic connects Nigerian farmers directly to buyers across Nigeria and abroad. List your produce, set your price, and get paid—no middlemen.`,
@@ -21,7 +40,7 @@ export const projects = [
   },
   {
     name: 'Infoland',
-    kind: 'Comprehensive News Coverage',
+    short: 'Comprehensive News Coverage',
     year: 2025,
     description:
       `Stay informed and entertained with Infoland, your comprehensive news and content app. Get instant access to the latest stories, breaking news, and trending topics across multiple categories, all in one beautifully designed mobile experience.`,
@@ -30,7 +49,7 @@ export const projects = [
   },
   {
     name: 'TideIntel',
-    kind: 'Water intelligence product',
+    short: 'Water intelligence product',
     year: 2026,
     description:
       `We’re building better maps, field observations, and incident records
@@ -40,7 +59,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'IndieVibeHouseParty',
-    kind: 'Live music collective ',
+    short: 'Live music collective ',
     year: 2026,
     description:
       `Indie Vibe House Party is a live music collective that curates intimate events, supports independent artists, and fosters a vibrant community of music lovers.`,
@@ -49,7 +68,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'Olenix Lounge',
-    kind: 'A Lagos cocktail bar& lounge',
+    short: 'A Lagos cocktail bar& lounge',
     year: 2026,
     description:
       `Located in Sangotedo, Olenix is a lounge & cocktail bar with premium spirits and robust culinary offerings.`,
@@ -58,7 +77,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'Edcenta',
-    kind: 'Education platform',
+    short: 'Education platform',
     year: 2025,
     description:
       `Edcenta connects Students, Parents, Tutors, and Schools in one comprehensive platform to ensure real academic progress, Homework Buddy support, live EV Connect virtual classrooms, and cash rewards with complete confidence.`,
@@ -67,7 +86,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'Traddify',
-    kind: 'Consumer product',
+    short: 'Consumer product',
     year: 2023,
     description:
       'A platform for creating and managing your own trading cards — design, collect and trade without a middleman.',
@@ -76,7 +95,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'DEPE',
-    kind: 'Mini app & community',
+    short: 'Mini app & community',
     year: 2025,
     description:
       'A decentralised meme contest arena where creators submit work, compete and earn rewards inside Farcaster and Base.',
@@ -85,7 +104,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'Streamlivr',
-    kind: 'Creator platform',
+    short: 'Creator platform',
     year: 2024,
     description:
       'A place to stream video to the world and earn crypto for the work — creator monetisation without the platform tax.',
@@ -94,7 +113,7 @@ for the people who navigate and respond on our waterways.`,
   },
   {
     name: 'LB Academy',
-    kind: 'Education',
+    short: 'Education',
     year: 2024,
     description:
       'A learning platform that teaches blockchain fundamentals and rewards progress — education as an onramp, not a paywall.',
