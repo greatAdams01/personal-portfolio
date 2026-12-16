@@ -9,6 +9,7 @@ import edcenta from '@/images/logos/edcenta.webp'
 import infoland from '@/images/logos/Infoland.png'
 import leetlogic from '@/images/logos/leet.png'
 import logoVerified from '@/images/logos/vcIcon.svg'
+import logoVO from '@/images/logos/vo.png'
 
 export const projects = [
   {
@@ -26,8 +27,8 @@ export const projects = [
     year: 2026,
     description:
       `Powered by zk-SNARKs, Arcuim MPC, and proof of humanity, VerifiedOnchain is the easiest and most private way to verify the identity of anyone.`,
-    link: { href: 'https://demo.verifiedonchain.xyz/', label: 'verifiedonchain' },
-    logo: logoVerified,
+    link: { href: 'https://demo.verifiedonchain.xyz/', label: 'VerifiedOnchain.xyz' },
+    logo: logoVO,
   },
   {
     name: 'Leetlogic Global',
